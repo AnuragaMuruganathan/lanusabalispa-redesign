@@ -1,0 +1,68 @@
+{
+  "site": "lanusabalispa",
+  "industry": "spa-beauty",
+  "style": {
+    "primary": "#2 Claymorphism",
+    "supporting": [
+      "#12 Organic Modernism"
+    ],
+    "layout": [
+      "#62 Asymmetric Grid",
+      "#67 Horizontal Scrolling"
+    ],
+    "interaction": [
+      "#71 Micro-interaction-Driven",
+      "#59 Kinetic Typography",
+      "#39 Parallax Layering"
+    ]
+  },
+  "fonts": [
+    "Nunito",
+    "Gelasio"
+  ],
+  "palette": [
+    "#173a31",
+    "#1f5d4c",
+    "#b98a5e",
+    "#f8f3ea",
+    "#dde4d5"
+  ],
+  "hero": "full-bleed couple-room background photo with a slow drift under a deep forest wash; light serif headline (last line tan), clay buttons and TripAdvisor chip on the left; pebble garden on the right (large stone that changes in six rising strips + two smaller pebbles with the next photos); clay treatment-chip band along the base",
+  "sections": [
+    "headline column + pebble-garden slideshow on a sage clay slab + treatment chip band",
+    "statement column + three full-height capsule photos that morph to cards on hover",
+    "spa menu: hover-swapped photo card + two-column typeset price board with dotted leaders, row click books",
+    "green stage with three circular offers, centred",
+    "heading row with arrows + swipeable row of tall rounded room and transfer cards",
+    "edge-to-edge guest photo + large serif quote with name pills",
+    "charcoal booking finale (contact column with capsule photo + cream form card) running into a one-row footer"
+  ],
+  "motifs": [
+    "river-stone photo frames with a linen rim and shaded inner edge (from the warm stone therapy)",
+    "clay surfaces that lift on hover and press in on click",
+    "fine paper grain on every section",
+    "dotted price leaders",
+    "photo frames open with six slats in the section colour",
+    "sliding band of clay treatment chips along the hero base",
+    "About stones swing open like doors (3D, inside the section)",
+    "rooms rail curves in 3D toward its centre while swiping",
+    "review quote arrives word by word",
+    "every section sits on its own spa photo under a wash of the section colour (footer plain)",
+    "opening intro: logo on deep forest, cover lifts away in six slats into the hero entrance"
+  ],
+  "components": [
+    "CapsuleTrio",
+    "LeaderMenuBoard",
+    "CircleOffers",
+    "SwipeRail",
+    "QuotePills",
+    "WhatsAppBooking",
+    "PebbleGardenHero",
+    "ClayChipBand",
+    "SlatReveal",
+    "CurvedRail",
+    "SlatIntro"
+  ],
+  "header": "sticky deep forest bar, original logo + TripAdvisor badge left, menu right, tan clay Book now",
+  "footer": "single forest row: logo, menu links, location, phone, clay social buttons; copyright line"
+}

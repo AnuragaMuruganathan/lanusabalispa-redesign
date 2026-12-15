@@ -1,0 +1,76 @@
+{
+  "site": "lanusabalispa",
+  "originalUrl": "https://www.lanusabalispa.com/",
+  "originalDomain": "lanusabalispa.com",
+  "siteType": "single-page",
+  "industry": "spa-beauty",
+  "autoDeploy": false,
+  "homePageLocked": false,
+  "fonts": {
+    "logoFont": "Nunito (closest match to the rounded geometric logo lettering; also the original site's text font)",
+    "allowed": [
+      "Nunito",
+      "Gelasio"
+    ],
+    "maxFamilies": 2,
+    "note": "User: only 2 font styles. Gelasio = Georgia-metric serif, the original site's headline face"
+  },
+  "colours": {
+    "brand": [
+      "#1f5d4c",
+      "#b98a5e"
+    ],
+    "maxBrandColours": 2
+  },
+  "header": {
+    "behaviour": "sticky",
+    "navMinPx": 16
+  },
+  "layout": {
+    "maxSideMarginPx": 64,
+    "maxSectionPaddingPx": 96,
+    "maxFooterVh": 0.4,
+    "footerFitsWithLastSection": true,
+    "sectionsFitOneScreen": "single-page",
+    "exemptSelectors": []
+  },
+  "content": {
+    "copy": "minimal",
+    "allowEyebrows": false,
+    "allowNumberLabels": false
+  },
+  "motion": {
+    "scrollAnimations": "rich",
+    "allowPinnedSections": false,
+    "allowCursorEffects": false,
+    "heroVideoControls": false
+  },
+  "images": {
+    "allowGeneratedImages": false
+  },
+  "design": {
+    "primary": "#2 Claymorphism",
+    "supporting": [
+      "#12 Organic Modernism"
+    ],
+    "layout": [
+      "#62 Asymmetric Grid",
+      "#67 Horizontal Scrolling"
+    ],
+    "interaction": [
+      "#71 Micro-interaction-Driven"
+    ]
+  },
+  "notes": [
+    "User: gaps between tiles/elements no more than 5px (4px seams used)",
+    "User: no play/pause buttons, no numbers on slideshows",
+    "Original theme kept: charcoal header/footer, cream + sand sections, tan buttons, green accent",
+    "User (round 2): only 2 font styles; design must not repeat between sections; smooth site flow (Lenis); no overlay/underlay; site looked too full and clumsy, so fewer photos per section and no text on photos",
+    "User (round 3): reduce the content, focus on the UI, design must be new. 7 sections (Treatments, Transfer, Terms folded in or cut), no descriptions in the menu, one line per offer, short review excerpts, 7-field booking form",
+    "User (round 4): organic luxury theme + claymorphism. Ivory/linen/sage/forest palette with brand tan; clay buttons, tabs, cards and fields; river-stone photo frames; photo seams stay at 5px",
+    "User (round 6): use the team's past redesigns (14 *-redesign.vercel.app sites) for design and animation inspiration; adopted marquee band, slat reveals, 3D door/curved-rail motion and word-by-word quotes, kept no text on photos, no pins, no cursor effects",
+    "User (round 8): hero gets a background image. Text sits on a deep forest wash over the photo (user asked for it, overriding the earlier no-text-on-photo rule for the hero only)",
+    "Round 9 (2026-12-15): user asked for a background image in every section except the footer. Each section has its own full-bleed photo under a wash of the section colour (cream, linen, sage, forest), heavier behind text; on phones the photo covers the first screen and fades out. The footer stays plain.",
+    "Round 10 (2026-12-15): user asked for an intro animation. About 1.3s on every load: the logo rises in on deep forest with a tan line, then the cover lifts in six slats while the hero enters (headline words rise, stones settle, header items drop, band slides up). Any wheel, touch or key skips it; reduced motion has no intro. Keep it under ~1.5s: the QA gate starts measuring about 1.6s after navigation."
+  ]
+}
