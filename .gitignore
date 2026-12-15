@@ -9,3 +9,6 @@ next-env.d.ts
 audit
 qa-live
 *.log
+
+.vercel
+.env*
