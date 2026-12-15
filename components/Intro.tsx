@@ -1,17 +1,18 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 declare global {
   interface Window { __introRevealed?: boolean }
 }
 
-/** Runs before first paint (see layout): turns the intro on unless the visitor prefers reduced motion; the timer is a safety net in case the page script never loads. */
+/** Runs before first paint (see layout): turns the intro on unless the visitor prefers reduced motion; the timer is a safety net in case the page script never loads, and the listeners let a visitor skip before it has loaded. */
 export const INTRO_SCRIPT =
-  "try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var h=document.documentElement;h.classList.add('is-intro');setTimeout(function(){h.classList.add('is-revealed')},2500)}}catch(e){}";
+  "try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var h=document.documentElement;h.classList.add('is-intro');setTimeout(function(){h.classList.add('is-revealed')},2500);['wheel','touchstart','keydown'].forEach(function(e){addEventListener(e,function(){h.classList.add('intro-skip','is-revealed')},{passive:true,once:true})})}}catch(e){}";
 
 const REVEAL = "lanusa:reveal";
-const REVEAL_AT = 820; // ms from navigation: the logo has lifted off and the slats start to open (matches the CSS)
-const DONE_AT = 1400; // the last slat has left the screen
+// ms on the cover's own CSS clock, which starts at first paint (later than navigation on a real network)
+const REVEAL_AT = 640; // the logo is lifting off and the slats start to open
+const DONE_AT = 1330; // the last slat has left the screen
 
 /** True while the intro cover is still up, so the hero should hold its entrance. */
 export const introPending = () =>
@@ -48,26 +49,27 @@ const SLATS = [0, 1, 2, 3, 4, 5];
  */
 export default function Intro() {
   const [done, setDone] = useState(false);
+  const cover = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const html = document.documentElement;
     if (!html.classList.contains("is-intro")) { setDone(true); return; }
     const finish = () => { reveal(); setDone(true); };
-    const skip = () => { html.classList.add("intro-skip"); finish(); };
-    const now = performance.now();
+    if (html.classList.contains("intro-skip")) { finish(); return; } // skipped before this script loaded
+    const now = Number(cover.current?.getAnimations()[0]?.currentTime ?? 0);
     const t1 = window.setTimeout(reveal, Math.max(0, REVEAL_AT - now));
     const t2 = window.setTimeout(finish, Math.max(0, DONE_AT - now));
     const opts = { passive: true, once: true } as const;
     const evs = ["wheel", "touchstart", "keydown"] as const;
-    evs.forEach((e) => window.addEventListener(e, skip, opts));
+    evs.forEach((e) => window.addEventListener(e, finish, opts));
     return () => {
       window.clearTimeout(t1);
       window.clearTimeout(t2);
-      evs.forEach((e) => window.removeEventListener(e, skip));
+      evs.forEach((e) => window.removeEventListener(e, finish));
     };
   }, []);
   if (done) return null;
   return (
-    <div className="intro" aria-hidden>
+    <div className="intro" ref={cover} aria-hidden>
       <div className="intro__slats">
         {SLATS.map((k) => <span key={k} style={{ "--k": k } as React.CSSProperties} />)}
       </div>
